@@ -84,6 +84,10 @@ Advanced overrides:
 - A local OpenScout broker
 - The `scout` CLI, or Bun so the wrapper can run `bunx @openscout/scout`
 
+## Codex Cloud
+
+Running Codex in a Codex Cloud VM? See [`docs/codex-cloud.md`](./docs/codex-cloud.md) for the diagnostic probe (`scripts/codex-cloud-probe.sh`), **Install script** (`scripts/codex-cloud-install.sh`), and **Start skill** (`scripts/codex-cloud-start.sh`) to stream Codex hooks to Scout Session Hub or verify a Tailscale-connected Scout runtime.
+
 ## Notes
 
 This is an experimental local developer package. The project page lives at
