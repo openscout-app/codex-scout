@@ -1,0 +1,1 @@
+../plugins/scout/skills/scout-cloud-start/scripts/emit.mjs

@@ -86,7 +86,7 @@ Advanced overrides:
 
 ## Codex Cloud
 
-Running Codex in a Codex Cloud VM? See [`docs/codex-cloud.md`](./docs/codex-cloud.md) for the diagnostic probe (`scripts/codex-cloud-probe.sh`), **Install script** (`scripts/codex-cloud-install.sh`), and **Start skill** (`scripts/codex-cloud-start.sh`) to stream Codex hooks to Scout Session Hub or verify a Tailscale-connected Scout runtime.
+Use the [Tier 0 Start skill](docs/codex-cloud.md) to report a cloud thread to Session Hub with Node and curl, including from a no-repo workspace. It needs neither the local plugin prerequisites above nor a background runner.
 
 ## Notes
 
