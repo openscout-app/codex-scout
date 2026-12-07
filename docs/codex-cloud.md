@@ -3,14 +3,15 @@
 Codex Cloud runs each task in a reusable Linux VM snapshot with configurable
 network access, optional Tailscale VPN, an **Install script**, and a **Start skill**.
 
-This folder provides starter scripts to inspect a Codex Cloud environment,
-install the Scout CLI into the published snapshot, and stream Codex session
-events back to Scout Session Hub or a Tailscale-connected Scout runtime.
+Start with a quick diagnostic hello world, then run **Tier 0** (Install script +
+Hooks + MCP, zero background daemon). Opt into **Tier 1** (`scout hub runner`)
+only when you want live push steering or continuous streaming.
 
-## 1. Map a fresh Codex Cloud VM
+## 1. Hello World Diagnostic Probe
 
 Run the diagnostic probe inside a Codex Cloud task to inspect available
-runtimes, writable paths, Codex session log locations, and network reachability:
+runtimes, writable paths, `~/.codex` config/skills/hooks, rollout JSONL
+locations, and network reachability:
 
 ```bash
 bash scripts/codex-cloud-probe.sh
@@ -20,7 +21,7 @@ To also verify direct Tailscale reachability back to a local Scout runtime, set
 `OPENSCOUT_BROKER_URL` before running the probe (for example
 `http://<your-tailscale-host>:43110`).
 
-## 2. Configure the Install script
+## 2. Tier 0 Setup (Hooks + MCP + Skills, Zero Daemon)
 
 In your Codex Cloud environment settings, set the **Install script** to:
 
@@ -28,38 +29,38 @@ In your Codex Cloud environment settings, set the **Install script** to:
 bash scripts/codex-cloud-install.sh
 ```
 
-This installs Bun and `@openscout/scout` into the environment snapshot and
-installs Codex Session Hub ingest hooks into `~/.codex/hooks.json`.
+This bakes Bun, `@openscout/scout`, and Codex hooks (`~/.codex/hooks.json`) into
+the published snapshot so every new cloud task starts ready with zero background
+daemons.
 
-## 3. Choose a telemetry transport
+### Choose a telemetry transport
 
-### Option A: Central Session Hub (works from any device)
+- **Central Session Hub (works from any device):** Add `hub.openscout.app` under
+  **Additional allowed domains**, and store an `oshub_` token in
+  `OPENSCOUT_HUB_TOKEN` as an **HTTP network secret** scoped to
+  `hub.openscout.app` so the raw credential stays inside Codex's egress proxy.
+- **Direct Tailscale private networking:** Mint a **Reusable + Ephemeral**
+  Tailscale auth key (scoped by ACL tags to only the Scout ports cloud VMs
+  should reach), attach Tailscale in environment settings, and pass
+  `OPENSCOUT_BROKER_URL` as an environment variable.
 
-1. Generate a signed `oshub_` runner token in Scout's Runner settings.
-2. Add `hub.openscout.app` under **Additional allowed domains** (or store
-   `OPENSCOUT_HUB_TOKEN` as an **HTTP network secret** scoped to
-   `hub.openscout.app` so the raw token stays in Codex's egress proxy).
-3. Start the runner in your **Start skill** via `bash scripts/codex-cloud-start.sh`.
+> Use **Reusable + Ephemeral** for Tailscale auth keys. A one-time key works for
+> the initial setup VM, but subsequent fresh task VMs cannot reuse it.
 
-### Option B: Direct Tailscale private networking
+## 3. Tier 1 (Optional Background Runner)
 
-1. Mint a **Reusable + Ephemeral** Tailscale auth key (scoped by ACL tags to
-   only the Scout ports you want cloud VMs to reach).
-2. Attach the Tailscale connection in Codex Cloud environment settings and
-   republish.
-3. Pass `OPENSCOUT_BROKER_URL` as an environment variable so tasks can verify
-   and reach your tailnet runtime through the environment proxy.
+When you want live push steering (`turn.send`, `permission.decide`, `cancel`)
+and continuous background spool draining into Session Hub, set
+`OPENSCOUT_HUB_RUNNER=1` in the environment. `scripts/codex-cloud-start.sh` will
+then start `scout hub runner` automatically.
 
-> Use **Reusable + Ephemeral** for Tailscale auth keys. A one-time key works
-> for the initial setup VM, but subsequent fresh task VMs cannot reuse it.
-
-## 4. Suggested Start skill text
+## 4. Suggested Start Skill Text
 
 Paste the following into your Codex Cloud environment's **Start skill** field:
 
 ```markdown
 Before starting coding work, run `bash scripts/codex-cloud-start.sh` to verify
-Scout CLI hooks and start the background Session Hub runner if configured.
-If you need to inspect runtime capabilities or network reachability, run
+Scout CLI hooks and Tier 0 readiness. If you need to inspect runtime
+capabilities, `~/.codex` layout, or network reachability, run
 `bash scripts/codex-cloud-probe.sh`.
 ```
