@@ -1,7 +1,7 @@
 {
   "name": "scout",
   "version": "0.1.0",
-  "description": "Scout integration for Codex. Adds Scout MCP tools and coordination guidance for discovering agents, sending messages, and asking agents for work.",
+  "description": "Scout integration for Codex. Wires Scout MCP tools and the canonical Scout skill for asking agents or launch profiles (fable, opus, kimi, grok), following flights, searching sessions, and publishing visual progress with show.",
   "author": {
     "name": "OpenScout"
   },
@@ -20,8 +20,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Scout",
-    "shortDescription": "Coordinate Codex with Scout-known agents",
-    "longDescription": "Scout gives Codex access to OpenScout's local broker for agent discovery, precise handle resolution, direct messages, and ask-style work handoffs.",
+    "shortDescription": "Ask, reply, show, and search through Scout",
+    "longDescription": "Scout gives Codex access to OpenScout's local broker and mesh for asking agents or launch profiles (fable, opus, kimi, grok) for work, following flights, attaching or searching sessions, and publishing visual progress with show.",
     "developerName": "OpenScout",
     "category": "Productivity",
     "capabilities": [
@@ -33,9 +33,9 @@
     "privacyPolicyURL": "https://openscout.app/privacy",
     "termsOfServiceURL": "https://openscout.app/docs/current-posture",
     "defaultPrompt": [
-      "Ask a Scout agent to review this",
-      "Show me which Scout agents are online",
-      "Send a status update through Scout"
+      "Ask opus to review this diff",
+      "Check which Scout agents and mesh hosts are online",
+      "Publish these screenshots with Scout show"
     ],
     "brandColor": "#b5421c",
     "composerIcon": "./assets/app-icon.png",
