@@ -10,7 +10,7 @@ What it provides:
 
 - a Codex plugin manifest so Scout can show up in the plugin catalog
 - an MCP manifest that launches `scout mcp`
-- a bundled Scout coordination skill so Codex knows when to search, resolve, send, ask, and update work
+- a bundled `scout` skill so Codex knows when to ask agents or launch profiles (`fable`, `opus`, `kimi`, `grok`), reply, wait on flights, search sessions, and publish visual progress with `show`
 
 ## Install
 

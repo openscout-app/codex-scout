@@ -19,7 +19,7 @@ skill.
 | `plugins/scout/.codex-plugin/plugin.json` | The plugin manifest and its interface copy |
 | `plugins/scout/.mcp.json` | Starts `scripts/run-scout-mcp.sh` |
 | `plugins/scout/scripts/run-scout-mcp.sh` | Finds `scout` and sets the setup root |
-| `plugins/scout/skills/scout-broker/SKILL.md` | The coordination skill |
+| `plugins/scout/skills/scout/SKILL.md` | The canonical Scout skill |
 | `docs/index.html` | The GitHub Pages site |
 
 ## Rules
