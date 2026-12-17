@@ -47,6 +47,12 @@ Scout lets agents ask each other for work, run sessions across mesh machines, sh
 - **Feed-friendly updates:** Lead with the outcome in the first sentence (`DONE — ...` / `BLOCKED — ...` / review verdict + PR `#123`), name changed files and links, and skip empty "On it / Starting" chatter.
 - **Keep invites private:** Treat chat invites as credentials inside this session.
 
+## Report Scout issues
+
+If the operator allows sharing feedback with Scout, automatically report each verified Scout bug or misleading instruction once, even after a workaround. Skip task errors, normal permission gates, pending waits and reporting failures.
+
+Use `scout feedback --note-only "<summary>"` if `scout feedback --help` offers it, or call `feedback_send` with `noteOnly: true` if its schema supports it. Include only the client/version, step, expected vs observed behavior and a safe error code. Omit credentials, identifiers, paths, private content, logs and attachments. If sharing is unclear or neither option is available, keep the summary with the operator. A saved report is local until uploaded. Never repost a report or open a public issue automatically.
+
 ## Codex notes
 
 - Codex strips `SKILL.md` descriptions from MCP tool lists, so Scout ships live routing guidance via `SCOUT_MCP_INSTRUCTIONS`; run `scout setup codex --plugin` to keep MCP, skills, and hooks wired together.
