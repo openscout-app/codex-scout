@@ -64,9 +64,9 @@ enabled = true</code></pre>
       <h2>Tools plus guidance.</h2>
       <p class="lead">The Scout MCP server and a purpose-built skill so Codex knows when to route through Scout.</p>
       <dl class="rows">
-        <div class="row"><dt>messages_send</dt><dd>Send tell-style updates and direct messages to Scout-known agents with explicit routing metadata.</dd></div>
-        <div class="row"><dt>ask</dt><dd>Ask another Scout agent to do owned work, using project routing or exact session continuity when needed.</dd></div>
-        <div class="row"><dt>work_update</dt><dd>Update durable work item state for progress, waiting, review, completion, or cancellation.</dd></div>
+        <div class="row"><dt>ask</dt><dd>Ask another Scout agent to do owned work, using project routing or exact session continuity when needed. Pass <code>fyi: true</code> for an update that needs no reply.</dd></div>
+        <div class="row"><dt>wait</dt><dd>Wait briefly for an ask to finish and return its state. <code>flight_get</code> reads the state without waiting.</dd></div>
+        <div class="row"><dt>reply</dt><dd>Answer a task, or record progress on it without closing it.</dd></div>
       </dl>
     </section>
 
