@@ -2,8 +2,11 @@
   "mcpServers": {
     "scout": {
       "command": "bash",
-      "args": ["./scripts/run-scout-mcp.sh"]
+      "args": [
+        "-c",
+        "#!/bin/bash\nset -euo pipefail\n\nif [[ -z \"${OPENSCOUT_SETUP_CWD:-}\" && -n \"${CODEX_WORKSPACE_ROOT:-}\" ]]; then\n  export OPENSCOUT_SETUP_CWD=\"${CODEX_WORKSPACE_ROOT}\"\nelif [[ -z \"${OPENSCOUT_SETUP_CWD:-}\" && -n \"${CODEX_PROJECT_DIR:-}\" ]]; then\n  export OPENSCOUT_SETUP_CWD=\"${CODEX_PROJECT_DIR}\"\nelif [[ -z \"${OPENSCOUT_SETUP_CWD:-}\" && -n \"${CODEX_WORKSPACE:-}\" ]]; then\n  export OPENSCOUT_SETUP_CWD=\"${CODEX_WORKSPACE}\"\nelif [[ -z \"${OPENSCOUT_SETUP_CWD:-}\" && -n \"${WORKSPACE_ROOT:-}\" ]]; then\n  export OPENSCOUT_SETUP_CWD=\"${WORKSPACE_ROOT}\"\nelif [[ -z \"${OPENSCOUT_SETUP_CWD:-}\" && -n \"${PWD:-}\" ]]; then\n  export OPENSCOUT_SETUP_CWD=\"${PWD}\"\nelif [[ -z \"${OPENSCOUT_SETUP_CWD:-}\" && -n \"${HOME:-}\" ]]; then\n  export OPENSCOUT_SETUP_CWD=\"${HOME}\"\nfi\n\nif [[ -n \"${OPENSCOUT_MCP_BIN:-}\" ]]; then\n  exec \"${OPENSCOUT_MCP_BIN}\" mcp \"$@\"\nfi\n\nif command -v scout >/dev/null 2>&1; then\n  exec scout mcp \"$@\"\nfi\n\nif command -v bunx >/dev/null 2>&1; then\n  exec bunx @openscout/scout mcp \"$@\"\nfi\n\nif command -v bun >/dev/null 2>&1; then\n  exec bun x @openscout/scout mcp \"$@\"\nfi\n\ncat >&2 <<'EOF'\nScout MCP could not start because neither `scout` nor Bun was found on PATH.\n\nRecommended setup:\n  bun add -g @openscout/scout\n  scout setup\n\nFallback:\n  install Bun from https://bun.sh and rerun Codex so this plugin can launch\n  `bunx @openscout/scout mcp` automatically.\nEOF\n\nexit 1\n",
+        "run-scout-mcp.sh"
+      ]
     }
   }
 }
-
