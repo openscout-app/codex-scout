@@ -40,6 +40,8 @@ skill.
 There is no test suite. Before you open a pull request:
 
 - `bash -n plugins/scout/scripts/run-scout-mcp.sh`
+- `node scripts/generate-mcp.mjs --check` verifies that the manifest embeds
+  the current launcher. Run with `--write` after changing the script.
 - `python3 -m json.tool` on each JSON manifest that you change.
 - Add your checkout as a marketplace in Codex, start a new session, and
   confirm that the Scout tools load.

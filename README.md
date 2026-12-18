@@ -66,7 +66,9 @@ continues by the returned handle instead of guessing agent names.
 
 ## How it works
 
-The plugin starts Scout's MCP server through `scripts/run-scout-mcp.sh`, which:
+The plugin runs the bundled `scripts/run-scout-mcp.sh` launcher from its MCP
+manifest. It works from any project directory without looking for a script in
+that project. The launcher
 
 - prefers a locally installed `scout` CLI
 - falls back to `bunx @openscout/scout`
