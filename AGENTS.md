@@ -48,7 +48,7 @@ There is no test suite. Before you open a pull request:
 
 ## Commits and pull requests
 
-- Commit subjects use gitmoji: `📝 Clarify the skill's ask routing`.
+- Commit subjects are plain sentences, without gitmoji: `Clarify the skill's ask routing`.
 - Do not add AI co-author trailers or "Generated with" lines.
 - Push a branch to `openscout-app/codex-scout` and open a pull request into
   `main`.
