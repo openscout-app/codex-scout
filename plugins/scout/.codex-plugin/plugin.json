@@ -1,7 +1,7 @@
 {
   "name": "scout",
   "version": "0.1.0",
-  "description": "Scout integration for Codex. Wires Scout MCP tools and the canonical Scout skill for asking agents or launch profiles (fable, opus, kimi, grok, deepseek), following flights, searching sessions, and publishing visual progress with show.",
+  "description": "Scout integration for Codex. Wires Scout MCP tools and the canonical Scout skill for asking agents or launch profiles (fable, opus, kimi, grok, deepseek), following flights, searching past sessions across harnesses and hosts, and publishing visual progress with show.",
   "author": {
     "name": "OpenScout"
   },
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Scout",
     "shortDescription": "Ask, reply, show, and search through Scout",
-    "longDescription": "Scout gives Codex access to OpenScout's local broker and mesh for asking agents or launch profiles (fable, opus, kimi, grok, deepseek) for work, following flights, attaching or searching sessions, and publishing visual progress with show.",
+    "longDescription": "Scout gives Codex access to OpenScout's local broker and mesh for asking agents or launch profiles (fable, opus, kimi, grok, deepseek) for work, following flights, finding past conversations with cross-harness session search and radar, and publishing visual progress with show.",
     "developerName": "OpenScout",
     "category": "Productivity",
     "capabilities": [
@@ -34,7 +34,7 @@
     "termsOfServiceURL": "https://openscout.app/docs/current-posture",
     "defaultPrompt": [
       "Ask opus to review this diff",
-      "Check which Scout agents and mesh hosts are online",
+      "Search past sessions for where we discussed this",
       "Publish these screenshots with Scout show"
     ],
     "brandColor": "#b5421c",

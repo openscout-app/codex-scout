@@ -10,7 +10,7 @@ What it provides:
 
 - a Codex plugin manifest so Scout can show up in the plugin catalog
 - an MCP manifest that launches `scout mcp`
-- a bundled `scout` skill so Codex knows when to ask agents or launch profiles (`fable`, `opus`, `kimi`, `grok`), reply, wait on flights, search sessions, and publish visual progress with `show`
+- a bundled `scout` skill so Codex knows when to ask agents or launch profiles (`fable`, `opus`, `kimi`, `grok`), reply, wait on flights, search past sessions across harnesses and hosts (`scout search query "..."`, `session_radar`, `session_peek`, `scout locate "<clues>"`), and publish visual progress with `show`
 
 ## Install
 
