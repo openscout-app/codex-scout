@@ -15,7 +15,7 @@ skill.
 
 | Path | Holds |
 | --- | --- |
-| `.agents/plugins/marketplace.json` | The `openscout` marketplace. Users still run `codex plugin add scout@openscout` |
+| `.agents/plugins/marketplace.json` | The `openscout` marketplace for Codex: `scout`, `scout-studio` and `scout-boards`. Users still run `codex plugin add <name>@openscout` |
 | `plugins/scout/.codex-plugin/plugin.json` | The plugin manifest and its interface copy |
 | `plugins/scout/.mcp.json` | Starts `scripts/run-scout-mcp.sh` |
 | `plugins/scout/scripts/run-scout-mcp.sh` | Finds `scout` and sets the setup root |
@@ -26,6 +26,9 @@ skill.
 
 - The skill names only tools that `scout mcp` serves. When the core renames or
   removes a tool, update the skill.
+- This is the only Codex marketplace named `openscout`. A plugin from another
+  repository is a `git-subdir` entry with the repository, its plugin folder and
+  a ref. List only plugins from public repositories.
 - The launcher sets `OPENSCOUT_SETUP_CWD` from the Codex workspace variables,
   then `PWD`, then `HOME`. Keep `HOME` as the last fallback.
 - The launcher tries `OPENSCOUT_MCP_BIN`, then `scout`, then
