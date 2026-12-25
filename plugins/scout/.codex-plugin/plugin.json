@@ -1,13 +1,13 @@
 {
   "name": "scout",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scout integration for Codex. Wires Scout MCP tools and the canonical Scout skill for asking agents or launch profiles (fable, opus, kimi, grok, deepseek), following flights, searching past sessions across harnesses and hosts, and publishing visual progress with show.",
   "author": {
     "name": "OpenScout"
   },
-  "homepage": "https://openscout-app.github.io/codex-scout/",
+  "homepage": "https://openscout.app/codex",
   "repository": "https://github.com/openscout-app/codex-scout",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "keywords": [
     "openscout",
     "scout",
@@ -29,7 +29,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://openscout-app.github.io/codex-scout/",
+    "websiteURL": "https://openscout.app/codex",
     "privacyPolicyURL": "https://openscout.app/privacy",
     "termsOfServiceURL": "https://openscout.app/docs/current-posture",
     "defaultPrompt": [

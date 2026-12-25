@@ -15,7 +15,7 @@ skill.
 
 | Path | Holds |
 | --- | --- |
-| `.agents/plugins/marketplace.json` | The `openscout` marketplace. It installs `scout` by default |
+| `.agents/plugins/marketplace.json` | The `openscout` marketplace. Users still run `codex plugin add scout@openscout` |
 | `plugins/scout/.codex-plugin/plugin.json` | The plugin manifest and its interface copy |
 | `plugins/scout/.mcp.json` | Starts `scripts/run-scout-mcp.sh` |
 | `plugins/scout/scripts/run-scout-mcp.sh` | Finds `scout` and sets the setup root |
@@ -43,8 +43,9 @@ There is no test suite. Before you open a pull request:
 - `node scripts/generate-mcp.mjs --check` verifies that the manifest embeds
   the current launcher. Run with `--write` after changing the script.
 - `python3 -m json.tool` on each JSON manifest that you change.
-- Add your checkout as a marketplace in Codex, start a new session, and
-  confirm that the Scout tools load.
+- Add your checkout as a marketplace in Codex, run
+  `codex plugin add scout@openscout`, start a new session, and confirm that the
+  Scout tools load.
 
 ## Commits and pull requests
 

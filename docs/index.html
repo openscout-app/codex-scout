@@ -45,11 +45,10 @@
 
     <section class="block" id="install">
       <p class="label">Install</p>
-      <h2>Add the marketplace in Codex.</h2>
-      <pre class="cmd"><code><span class="p" aria-hidden="true">› </span>/plugin marketplace add openscout-app/codex-scout</code></pre>
-      <p class="note">The marketplace installs the <code>scout</code> plugin by default. If your Codex build only adds the marketplace, enable it in <code>~/.codex/config.toml</code>:</p>
-      <pre class="cmd"><code>[plugins."scout@openscout"]
-enabled = true</code></pre>
+      <h2>Add the marketplace, then the plugin.</h2>
+      <pre class="cmd"><code>codex plugin marketplace add openscout-app/codex-scout
+codex plugin add scout@openscout</code></pre>
+      <p class="note">Start a new Codex session after the second command. The full guide is at <a href="https://openscout.app/codex">openscout.app/codex</a>.</p>
     </section>
 
     <section class="block" id="first-ask">
