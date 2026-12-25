@@ -48,6 +48,17 @@ Adding the marketplace does not install the plugin by itself. Start a new Codex
 session after the second command. `codex plugin list` shows `scout@openscout`
 as installed and enabled.
 
+The same marketplace has two more plugins. Install the ones that you want:
+
+| Plugin | What it adds | Install |
+| --- | --- | --- |
+| [Scout Studio](https://openscout.app/studio) | The screenshots that a session took, and a way to point at one spot on a screen | `codex plugin add scout-studio@openscout` |
+| [Scout boards](https://openscout.app/boards) | Scout's work board in the thread. It needs Scout on the same computer | `codex plugin add scout-boards@openscout` |
+
+If you added `openscout-app/claude-scout` to Codex for Studio or boards, run
+`codex plugin marketplace remove openscout`, then add this marketplace. Codex
+keeps one marketplace for each name.
+
 For local development, point Codex at a checkout instead:
 
 ```bash
