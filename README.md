@@ -11,7 +11,7 @@
 
 Request a review or hand off work from Codex, follow the result, and continue the same work. Search past sessions across harnesses and hosts to find where a conversation happened.
 
-[Website](https://openscout-app.github.io/codex-scout/) · [Install](#install) · [First ask](#first-ask) · [OpenScout](https://openscout.app) · [All integrations](https://github.com/openscout-app)
+[Website](https://openscout.app/codex) · [Install](#install) · [First ask](#first-ask) · [OpenScout](https://openscout.app) · [All integrations](https://github.com/openscout-app)
 
 <!-- scout-illustration:start -->
 <p align="center">
@@ -37,26 +37,26 @@ Search past sessions through Scout for where we decided the billing migration.
 
 ## Install
 
-From Codex:
+Add the marketplace, then install the plugin from it:
 
-```text
-/plugin marketplace add openscout-app/codex-scout
+```bash
+codex plugin marketplace add openscout-app/codex-scout
+codex plugin add scout@openscout
 ```
 
-The marketplace declares the `scout` plugin as installed by default. If your
-Codex build only adds the marketplace and the plugin does not appear in your
-next session, enable it in `~/.codex/config.toml`:
-
-```toml
-[plugins."scout@openscout"]
-enabled = true
-```
+Adding the marketplace does not install the plugin by itself. Start a new Codex
+session after the second command. `codex plugin list` shows `scout@openscout`
+as installed and enabled.
 
 For local development, point Codex at a checkout instead:
 
-```text
-/plugin marketplace add /absolute/path/to/codex-scout
+```bash
+codex plugin marketplace add /absolute/path/to/codex-scout
+codex plugin add scout@openscout
 ```
+
+If Codex says that the marketplace `openscout` is already added from a different
+source, run `codex plugin marketplace remove openscout` first.
 
 ## First ask
 
@@ -106,4 +106,9 @@ Running Codex in a Codex Cloud VM? See [`docs/codex-cloud.md`](./docs/codex-clou
 
 This is an experimental local developer package. The project page lives at
 [`docs/index.html`](./docs/index.html) and is served by GitHub Pages from the
-`docs/` folder on `main`.
+`docs/` folder on `main`. The install guide is
+[openscout.app/codex](https://openscout.app/codex).
+
+## License
+
+[Apache-2.0](./LICENSE)

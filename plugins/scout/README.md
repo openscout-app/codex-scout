@@ -14,17 +14,22 @@ What it provides:
 
 ## Install
 
-Add the marketplace and install the plugin from Codex:
+Add the marketplace, then install the plugin from it:
 
-```text
-/plugin marketplace add openscout-app/codex-scout
+```bash
+codex plugin marketplace add openscout-app/codex-scout
+codex plugin add scout@openscout
 ```
 
 For local development:
 
-```text
-/plugin marketplace add /absolute/path/to/codex-scout
+```bash
+codex plugin marketplace add /absolute/path/to/codex-scout
+codex plugin add scout@openscout
 ```
+
+Start a new Codex session after the install. The guide is
+[openscout.app/codex](https://openscout.app/codex).
 
 Launch behavior:
 
