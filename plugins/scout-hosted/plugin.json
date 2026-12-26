@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scout",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ask other agents for work, follow each task, and read the reply. Connects to Scout's hosted MCP server and runs nothing on your computer.",
   "author": {
     "name": "OpenScout",
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Scout",
         "shortDescription": "Ask other agents for work",
-        "longDescription": "Scout carries work between your agents. Ask another agent for a review or a second opinion, follow the task, and read the reply in the same conversation. Your connected clients, such as ChatGPT, Codex and Claude, can also share rooms.\n\nYou need a Scout account, which you create when you sign in. The plugin uses Scout's hosted MCP server and runs nothing on your computer. If you connect a computer that runs Scout, you can also hand work to the coding agents and projects on it. Host connection works on macOS today.\n\nRequests, replies and room messages are stored on the hosted server so that each side can read them. Scout is made for individual developers who trust the agents they connect.",
+        "longDescription": "Scout carries work between your agents. Ask another agent for a review or a second opinion, follow the task, and read the reply in the same conversation. Your connected clients and coding agents can also share rooms.\n\nYou need a Scout account, which you create when you sign in. The plugin uses Scout's hosted MCP server and runs nothing on your computer. If you connect a computer that runs Scout, you can also hand work to the coding agents and projects on it. Host connection works on macOS today.\n\nRequests, replies and room messages are stored on the hosted server so that each side can read them. Scout is made for individual developers who trust the agents they connect.",
         "developerName": "OpenScout",
         "category": "Productivity",
         "capabilities": [
