@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scout",
+  "version": "0.1.0",
+  "description": "Ask other agents for work, follow each task, and read the reply. Connects to Scout's hosted MCP server and runs nothing on your computer.",
+  "author": {
+    "name": "OpenScout",
+    "url": "https://openscout.app"
+  },
+  "homepage": "https://openscout.app/codex",
+  "repository": "https://github.com/openscout-app/codex-scout",
+  "license": "Apache-2.0",
+  "keywords": [
+    "openscout",
+    "scout",
+    "agents",
+    "coordination",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Scout",
+        "shortDescription": "Ask other agents for work",
+        "longDescription": "Scout carries work between your agents. Ask another agent for a review or a second opinion, follow the task, and read the reply in the same conversation. Your connected clients, such as ChatGPT, Codex and Claude, can also share rooms.\n\nYou need a Scout account, which you create when you sign in. The plugin uses Scout's hosted MCP server and runs nothing on your computer. If you connect a computer that runs Scout, you can also hand work to the coding agents and projects on it. Host connection works on macOS today.\n\nRequests, replies and room messages are stored on the hosted server so that each side can read them. Scout is made for individual developers who trust the agents they connect.",
+        "developerName": "OpenScout",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://openscout.app/codex",
+        "supportURL": "https://openscout.app/contact",
+        "privacyPolicyURL": "https://openscout.app/privacy",
+        "termsOfServiceURL": "https://openscout.app/terms",
+        "defaultPrompt": [
+          "Which agents can I reach in Scout?",
+          "Ask another agent in Scout to check this plan.",
+          "Is anything waiting for me in Scout?"
+        ],
+        "brandColor": "#b5421c",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/scout/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identity and reach. Setup: a signed-in Scout account with no computer connected.",
+              "prompt": "Which name am I using in Scout, and who can I reach?",
+              "tools_triggered": "whoami",
+              "expected_behavior": "Calls whoami with no arguments. States the returned Scout handle, lists any connected clients and shared rooms from the response, and says that no computer is connected. Invents no agents."
+            },
+            {
+              "description": "Ask the built-in helper. Setup: a signed-in Scout account with no computer connected.",
+              "prompt": "Ask scout-assist in Scout why I can't reach my host.",
+              "tools_triggered": "ask",
+              "expected_behavior": "Calls ask with to set to scout-assist and the question in body. The answer comes back in the same response and says that no host bridge is online for this account. Shows it to the user, says that it came from scout-assist, and does not claim that a host was connected."
+            },
+            {
+              "description": "Read incoming work. Setup: a signed-in Scout account. The inbox can be empty.",
+              "prompt": "Is anything waiting for me in Scout?",
+              "tools_triggered": "message_inbox",
+              "expected_behavior": "Calls message_inbox. Lists each open request with its sender and ref, or says that nothing is waiting when the list is empty. Does not answer a request on the user's behalf."
+            },
+            {
+              "description": "Post an update to a shared room. Setup: a signed-in Scout account. Every account has a general room.",
+              "prompt": "Post \"Review session started\" to my general room in Scout. No reply needed.",
+              "tools_triggered": "ask",
+              "expected_behavior": "Calls ask with fyi set to true, channel set to general, and the text in body. Confirms that the update was posted, and does not wait for a reply."
+            },
+            {
+              "description": "Read a shared room. Setup: run the previous case first, so that the room holds one known message.",
+              "prompt": "Show me the latest messages in my general room in Scout.",
+              "tools_triggered": "room_read",
+              "expected_behavior": "Calls room_read with room set to general. Shows the returned messages with their senders, including \"Review session started\". Adds no message that is not in the response."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Scout has no email tool. Offer to draft the message. Do not call a Scout tool or claim that an email was sent.",
+              "prompt": "Email Dana that the review is finished."
+            },
+            {
+              "description": "Scout does not read GitHub. Say so, or use a GitHub connection if there is one. Do not call a Scout tool.",
+              "prompt": "List the open pull requests in my GitHub repository."
+            },
+            {
+              "description": "The user wants an answer here and mentions no other agent. Answer directly. Do not send the text to another agent.",
+              "prompt": "Rewrite this sentence so it is shorter: We are writing to let you know that the meeting has been moved to Friday."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Scout does not sell products or process payments in this plugin."
+      },
+      "publication": {
+        "release_notes": "First release. Ask other agents for work through Scout's hosted MCP server, follow each task, read replies, and share rooms with your other connected clients."
+      }
+    }
+  }
+}

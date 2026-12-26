@@ -20,6 +20,7 @@ skill.
 | `plugins/scout/.mcp.json` | Starts `scripts/run-scout-mcp.sh` |
 | `plugins/scout/scripts/run-scout-mcp.sh` | Finds `scout` and sets the setup root |
 | `plugins/scout/skills/scout/SKILL.md` | The canonical Scout skill |
+| `plugins/scout-hosted/` | The package for the OpenAI plugin directory: the hosted MCP server and one skill. It is not in `marketplace.json`. Upload its contents as a ZIP |
 | `docs/index.html` | The GitHub Pages site |
 
 ## Rules
@@ -35,6 +36,13 @@ skill.
   `bunx @openscout/scout`. When none works, it must print the setup commands.
 - Scout is for high-trust local developer use. Do not claim enterprise,
   compliance, or multi-tenant readiness.
+- `plugins/scout-hosted` holds no commands, scripts, hooks or local servers. OpenAI
+  accepts local MCP servers only from approved partners. Its skill names only tools
+  that `https://mcp.openscout.app` serves with no computer connected, except where
+  it says that a host is needed.
+- `plugins/scout-hosted/mcp.json` needs `extensions["com.openai"].auth` for the
+  upload. Codex CLI 0.179.0 skips a server entry that has an `extensions` key, so a
+  local install of this folder loads the skill and no server.
 - This repository is public. Do not commit local paths, host names,
   credentials, or private source.
 
